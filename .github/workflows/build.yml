@@ -7,6 +7,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Put dart files into lib
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for f in *.dart; do
+            mkdir -p lib
+            mv "$f" lib/
+          done
+          ls lib
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
